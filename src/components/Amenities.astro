@@ -1,9 +1,9 @@
 ---
-import { amenities } from '../data/site';
+import { amenities, images } from '../data/site';
 
-// Camp-sign / national-park-patch badges. Icons line up with the order of
-// `amenities` in src/data/site.ts — keep the two lists in sync if the
-// amenity copy is reordered.
+// Photos front and center (left 2/3), amenity icon list on the right 1/3.
+// Icons line up with the order of `amenities` in src/data/site.ts — keep
+// the two lists in sync if the amenity copy is reordered.
 const icons = [
   // Pine tree — 13 wooded, shady sites
   '<path d="M12 3l4.5 6h-2.6L18 15H6l4.1-6H7.5L12 3z"/><path d="M12 15v6"/><path d="M8.5 21h7"/>',
@@ -22,177 +22,125 @@ const icons = [
   // Anchor — boating ramp access
   '<circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21"/><path d="M5 12H2.8a9.2 9.2 0 0 0 18.4 0H19"/><path d="M5 12L3.2 9.8M5 12l2.4-.6M19 12l1.8-2.2M19 12l-2.4-.6"/><path d="M8.5 10.5h7"/>',
 ];
+
+// Hotlinked WordPress uploads for now (see TODO in src/data/site.ts).
+// Captions stay honest about what each photo shows.
+const photos = [
+  {
+    src: images.hero,
+    alt: 'Aerial photo of Hiwassee Campground and the Hiwassee River',
+    caption: 'Hiwassee Campground from above, alongside the river',
+  },
+  {
+    src: images.home,
+    alt: 'RV at a shaded campsite at Hiwassee Campground',
+    caption: 'Shaded sites under the trees',
+  },
+  {
+    src: images.cta,
+    alt: 'Hiwassee River scenery near the campground',
+    caption: 'The Hiwassee River, right off the property',
+  },
+];
 ---
 
-<ul class="amenity-badges">
-  {
-    amenities.map((amenity, i) => (
-      <li class="amenity-badge">
-        <span class="amenity-badge__icon" aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            set:html={icons[i % icons.length]}
+<div class="mt-8 grid items-stretch gap-6 lg:grid-cols-3">
+  <!-- Photos: front and center, left 2/3 -->
+  <div
+    class="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-2 lg:h-full lg:grid-cols-3 lg:grid-rows-2"
+    data-amenity-gallery
+  >
+    <figure
+      class="relative col-span-2 aspect-[16/10] overflow-hidden rounded-2xl shadow-md lg:row-span-2 lg:aspect-auto"
+    >
+      <img
+        src={photos[0].src}
+        alt={photos[0].alt}
+        width="1600"
+        height="1000"
+        loading="lazy"
+        class="amenity-photo-main absolute inset-0 h-full w-full object-cover"
+        data-main-photo
+        data-caption={photos[0].caption}
+      />
+      <figcaption
+        class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-river-900/70 to-transparent px-5 pb-4 pt-12 text-sm font-medium text-white"
+        data-main-caption
+      >
+        {photos[0].caption}
+      </figcaption>
+    </figure>
+    {
+      photos.slice(1).map((photo) => (
+        <button
+          type="button"
+          class="group relative aspect-[4/3] overflow-hidden rounded-xl shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-river-600 lg:aspect-auto"
+          data-thumb
+          aria-label={`Show photo larger: ${photo.caption}`}
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width="800"
+            height="600"
+            loading="lazy"
+            class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            data-caption={photo.caption}
           />
-        </span>
-        <span class="amenity-badge__label">{amenity}</span>
-      </li>
-    ))
-  }
-</ul>
-
-<style>
-  .amenity-badges {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 1.75rem 0 0;
-    padding: 0.25rem 0.1rem;
-    list-style: none;
-  }
-
-  @media (min-width: 1024px) {
-    .amenity-badges {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.35rem;
+        </button>
+      ))
     }
-  }
+  </div>
 
-  .amenity-badge {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 1.9rem 0.9rem 1.35rem;
-    text-align: center;
-    color: #f7f1e3;
-    background:
-      radial-gradient(120% 90% at 50% 0%, rgba(247, 241, 227, 0.16), transparent 55%),
-      repeating-linear-gradient(
-        93deg,
-        rgba(255, 255, 255, 0.028) 0 2px,
-        transparent 2px 7px
-      ),
-      repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.05) 0 1px,
-        transparent 1px 5px
-      ),
-      linear-gradient(165deg, #2f6b4f 0%, #1d4432 58%, #153325 100%);
-    border: 3px solid #c49a52;
-    border-radius: 999px 999px 20px 20px / 130px 130px 20px 20px;
-    box-shadow:
-      0 12px 22px rgba(21, 51, 37, 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      inset 0 -14px 24px rgba(0, 0, 0, 0.22);
-    transform: rotate(-1deg);
-    transition:
-      transform 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-
-  .amenity-badge:nth-child(even) {
-    transform: rotate(1deg) translateY(5px);
-  }
-
-  /* Stitched-patch inner border */
-  .amenity-badge::before {
-    content: '';
-    position: absolute;
-    inset: 7px;
-    border: 1.5px dashed rgba(247, 241, 227, 0.75);
-    border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px;
-    pointer-events: none;
-  }
-
-  /* Brass nail at the top of the sign */
-  .amenity-badge::after {
-    content: '';
-    position: absolute;
-    top: 11px;
-    left: 50%;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f7f1e3, #c49a52 55%, #8a6a33);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-    transform: translateX(-50%);
-  }
-
-  .amenity-badge:hover {
-    transform: rotate(0deg) translateY(-5px) scale(1.02);
-    box-shadow:
-      0 20px 32px rgba(21, 51, 37, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 -14px 24px rgba(0, 0, 0, 0.22);
-  }
-
-  .amenity-badge__icon {
-    display: grid;
-    place-items: center;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    color: #1d4432;
-    background: radial-gradient(circle at 38% 30%, #fffaf0, #f7f1e3 55%, #e7d9ba);
-    border: 2px dashed rgba(29, 68, 50, 0.55);
-    box-shadow:
-      inset 0 2px 5px rgba(138, 106, 51, 0.35),
-      0 3px 8px rgba(0, 0, 0, 0.3);
-  }
-
-  .amenity-badge__icon svg {
-    width: 31px;
-    height: 31px;
-  }
-
-  .amenity-badge__label {
-    max-width: 17ch;
-    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
-    font-size: 0.98rem;
-    font-weight: 700;
-    line-height: 1.32;
-    letter-spacing: 0.02em;
-    text-wrap: balance;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  }
-
-  @media (max-width: 480px) {
-    .amenity-badge {
-      padding: 1.7rem 0.65rem 1.15rem;
+  <!-- Amenities: icon list, right 1/3 -->
+  <ul
+    class="flex flex-col divide-y divide-river-100 rounded-2xl bg-white px-5 py-2 shadow-sm ring-1 ring-river-100"
+  >
+    {
+      amenities.map((amenity, i) => (
+        <li class="group flex flex-1 items-center gap-3.5 py-3">
+          <span
+            class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-river-100 text-river-700 transition group-hover:bg-river-600 group-hover:text-white motion-reduce:transition-none"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-5 w-5"
+              set:html={icons[i % icons.length]}
+            />
+          </span>
+          <span class="font-medium leading-snug text-stone-800">{amenity}</span>
+        </li>
+      ))
     }
+  </ul>
+</div>
 
-    .amenity-badge__icon {
-      width: 50px;
-      height: 50px;
-    }
+<script>
+  // Clicking a side photo swaps it with the main photo (src, alt, caption).
+  document.querySelectorAll('[data-amenity-gallery]').forEach((gallery) => {
+    const main = gallery.querySelector('[data-main-photo]');
+    const caption = gallery.querySelector('[data-main-caption]');
+    if (!(main instanceof HTMLImageElement) || !caption) return;
 
-    .amenity-badge__icon svg {
-      width: 27px;
-      height: 27px;
-    }
-
-    .amenity-badge__label {
-      font-size: 0.88rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .amenity-badge {
-      transition: none;
-    }
-
-    .amenity-badge:hover {
-      transform: rotate(-1deg);
-    }
-
-    .amenity-badge:nth-child(even):hover {
-      transform: rotate(1deg) translateY(5px);
-    }
-  }
-</style>
+    gallery.querySelectorAll('[data-thumb]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const thumb = button.querySelector('img');
+        if (!(thumb instanceof HTMLImageElement)) return;
+        [main.src, thumb.src] = [thumb.src, main.src];
+        [main.alt, thumb.alt] = [thumb.alt, main.alt];
+        const mainCaption = main.dataset.caption ?? '';
+        const thumbCaption = thumb.dataset.caption ?? '';
+        main.dataset.caption = thumbCaption;
+        thumb.dataset.caption = mainCaption;
+        caption.textContent = thumbCaption;
+        button.setAttribute('aria-label', `Show photo larger: ${mainCaption}`);
+      });
+    });
+  });
+</script>
