@@ -1,48 +1,164 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { images } from '../data/site';
+import { site, images, rates, storageFaqs } from '../data/site';
+
+const whoFor = [
+  {
+    title: 'Boat owners on the Hiwassee',
+    img: images.aerials[2],
+    alt: 'Aerial view of the Hiwassee River beside the campground',
+    body: 'Keep your boat by the water instead of towing it back and forth every weekend. Storage is on the campground property alongside the river, with boating ramp access — launch, fish, park it back, and head home.',
+  },
+  {
+    title: 'RV owners between trips',
+    img: images.home,
+    alt: 'RV parked at a shaded site at Hiwassee Campground',
+    body: 'Between trips, your RV waits on a wooded property with people around instead of a driveway or an empty lot. When you are ready to roll again, pair storage with a campsite stay.',
+  },
+  {
+    title: 'Extended-stay guests',
+    img: images.aerials[1],
+    alt: 'Aerial view of the wooded campground sites',
+    body: 'Here for work near Wacker Polysilicon, Lonza, Olin, or Resolute? Store the boat or second vehicle on the same property where you are staying — one address for home base and storage.',
+  },
+];
+
+const steps = [
+  {
+    title: '1. Call or send a request',
+    body: `Call ${site.phoneDisplay} or use the reservation form and tell us what you're storing — boat, RV, or both — and roughly how long.`,
+  },
+  {
+    title: '2. Reserve your space',
+    body: 'We confirm availability and current storage rates, and set aside a space for you. No online booking maze, just a straight answer.',
+  },
+  {
+    title: '3. Drop off and go',
+    body: 'Bring it by the campground in Georgetown, park it, and get on with your trip. When you want it back, call ahead and come get it.',
+  },
+];
 ---
 
 <BaseLayout
   title="Boat & RV Storage | Hiwassee Boat & RV Storage, Georgetown TN"
-  description="Boat and RV storage at Hiwassee Campground in Georgetown, TN — keep your boat or RV by the Hiwassee River, minutes from the ramp."
+  description="Boat and RV storage at Hiwassee Campground in Georgetown, TN — keep your boat or RV by the Hiwassee River with ramp access, near Cleveland and Chattanooga."
 >
   <section class="mx-auto max-w-6xl px-4 py-14">
     <h1 class="text-4xl font-bold text-river-800">Boat &amp; RV Storage</h1>
     <p class="mt-4 max-w-3xl text-lg">
-      Hiwassee Boat &amp; RV Storage shares the campground property on State Hwy 58 in
-      Georgetown, so your boat or RV waits for you right where you use it — alongside the
-      Hiwassee River, with ramp access nearby.
+      {site.storageName} shares the campground property at {site.address}, alongside the
+      Hiwassee River. Your boat or RV waits for you right where you use it — minutes from
+      the ramp, an easy drive from Cleveland and Chattanooga.
     </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={site.phoneHref} class="rounded bg-river-700 px-5 py-2.5 font-semibold text-white hover:bg-river-600">
+        Call {site.phoneDisplay}
+      </a>
+      <a href="/contact#reserve" class="rounded border border-river-700 px-5 py-2.5 font-semibold text-river-700 hover:bg-river-50">
+        Ask about storage
+      </a>
+    </div>
 
     <img
       src={images.aerials[1]}
       alt="Aerial view of Hiwassee Campground and storage area by the river"
-      class="mt-8 h-80 w-full rounded-xl object-cover"
-      loading="lazy"
+      class="mt-8 aspect-[21/9] w-full rounded-xl object-cover"
+      width="1600"
+      height="686"
+      fetchpriority="high"
     />
 
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
-      <article class="rounded-xl bg-white p-6 shadow">
-        <h2 class="text-xl font-bold text-river-800">Boat storage</h2>
-        <p class="mt-2">
-          Store your boat near the water instead of towing it back and forth every weekend.
-          Launch for fishing or a day on the river, then park it back at the campground.
-        </p>
-      </article>
-      <article class="rounded-xl bg-white p-6 shadow">
-        <h2 class="text-xl font-bold text-river-800">RV storage</h2>
-        <p class="mt-2">
-          Between trips, keep your RV on a wooded property with people around, instead of a
-          driveway or an empty lot. Pair storage with a campsite stay when you come back.
-        </p>
-      </article>
-    </div>
+    <section class="mt-12" aria-labelledby="who-heading">
+      <h2 id="who-heading" class="text-3xl font-bold text-river-800">Who storage is for</h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-3">
+        {whoFor.map((w) => (
+          <article class="overflow-hidden rounded-xl bg-white shadow">
+            <img src={w.img} alt={w.alt} class="aspect-[16/10] w-full object-cover" width="800" height="500" loading="lazy" />
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-river-800">{w.title}</h3>
+              <p class="mt-2">{w.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
 
-    <p class="mt-10 max-w-3xl">
-      <!-- TODO: Confirm storage sizes, covered/uncovered options, access hours, and rates. -->
-      Storage space is limited. <a class="font-semibold text-river-700 underline" href="/contact">Contact us</a>
-      with what you're storing and we'll confirm availability and pricing.
-    </p>
+    <section class="mt-12 rounded-xl bg-white p-8 shadow" aria-labelledby="why-heading">
+      <h2 id="why-heading" class="text-2xl font-bold text-river-800">Why store it here</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>On-site at the campground, alongside the Hiwassee River</li>
+        <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>Boating ramp access — launch without a long tow</li>
+        <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>Georgetown, TN — an easy drive from Cleveland and Chattanooga</li>
+        <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>Combine storage with nightly, weekly, or extended campsite stays</li>
+      </ul>
+      <p class="mt-5">
+        Storage rate:
+        {rates.storage ?? (
+          <a class="font-semibold text-river-700 underline" href={site.phoneHref}>
+            call for current storage rates
+          </a>
+        )}
+      </p>
+    </section>
+
+    <section class="mt-12" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="text-3xl font-bold text-river-800">How it works</h2>
+      {/* TODO(owner): confirm the storage process — reservation, drop-off/pick-up
+          notice, access hours, and payment — then tighten this copy. */}
+      <div class="mt-6 grid gap-6 md:grid-cols-3">
+        {steps.map((s) => (
+          <article class="rounded-xl bg-white p-6 shadow">
+            <h3 class="text-lg font-bold text-river-800">{s.title}</h3>
+            <p class="mt-2">{s.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12 overflow-hidden rounded-xl bg-river-900 text-white shadow">
+      <div class="grid md:grid-cols-2">
+        <img
+          src={images.gallery[2]}
+          alt="Shaded campsite at Hiwassee Campground"
+          class="aspect-[16/10] w-full object-cover md:aspect-auto md:h-full"
+          width="800"
+          height="500"
+          loading="lazy"
+        />
+        <div class="p-8">
+          <h2 class="text-2xl font-bold">Coming to get the boat? Stay the weekend.</h2>
+          <p class="mt-3 text-river-100">
+            Thirteen wooded, full hook-up sites with 30 &amp; 50 amp service, pet friendly,
+            coin laundry on site, and fishing right off the property. Nightly, weekly, and
+            extended stays welcome.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/services" class="rounded bg-sand-500 px-5 py-2.5 font-semibold text-river-900 hover:bg-sand-100">
+              Campsite details
+            </a>
+            <a href="/contact#reserve" class="rounded border border-white px-5 py-2.5 font-semibold hover:bg-white/10">
+              Request a site
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="storage-faq-heading">
+      <h2 id="storage-faq-heading" class="text-3xl font-bold text-river-800">Storage questions</h2>
+      <div class="mt-5 space-y-3">
+        {storageFaqs.map((f) => (
+          <details class="rounded-xl bg-white px-5 py-4 shadow-sm">
+            <summary class="cursor-pointer font-semibold text-river-800">{f.q}</summary>
+            <p class="mt-2">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mt-4">
+        Ready to store? Call
+        <a class="font-semibold text-river-700 underline" href={site.phoneHref}>{site.phoneDisplay}</a>
+        or <a class="font-semibold text-river-700 underline" href="/contact#reserve">send a storage inquiry</a>.
+      </p>
+    </section>
   </section>
 </BaseLayout>

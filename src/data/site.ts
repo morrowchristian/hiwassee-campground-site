@@ -93,5 +93,73 @@ export const faqs = [
   },
 ];
 
+// Storage FAQ — same rule: only confirmed facts. Space sizes, covered vs
+// uncovered, access hours, and security details are NOT confirmed, so those
+// answers say "call us" instead of inventing gated/camera/covered claims.
+// TODO(owner): storage space sizes, covered/uncovered, access hours,
+// security, minimum term, and rate — then replace the call-us answers.
+export const storageFaqs = [
+  {
+    q: 'What can I store here?',
+    a: 'Boats and RVs. Storage is on the campground property alongside the Hiwassee River, with boating ramp access. Call with what you are storing and we will confirm we have room for it.',
+  },
+  {
+    q: 'How much does storage cost?',
+    a: 'Call (423) 650-0448 for current storage rates and availability — pricing depends on what you are storing and for how long.',
+  },
+  {
+    q: 'What size spaces do you have? Is it covered?',
+    a: 'Call us with your boat or RV length and we will tell you what fits and what options are available.',
+  },
+  {
+    q: 'When can I get to my boat or RV?',
+    a: 'Call ahead before you come by and we will make sure you can get in and out without a wait.',
+  },
+  {
+    q: 'Can I camp here and store here too?',
+    a: 'Yes — storage and the campground share the same property. Plenty of guests store the boat here and stay on a full hook-up site when they come to use it.',
+  },
+  {
+    q: 'How do I reserve a storage space?',
+    a: 'Call (423) 650-0448 or send the form on the Contact page with what you are storing, and we will reply with availability and pricing.',
+  },
+];
+
+// Gallery groups. Captions stay honest about what the hotlinked photos show;
+// swap in owned photos with specific captions once the owner provides them.
+// TODO(owner): owned photos of sites, ramp, laundry, and storage area.
+export const galleryGroups = [
+  {
+    id: 'aerial',
+    title: 'Aerial views',
+    photos: images.aerials.map((src, i) => ({
+      src,
+      alt: `Aerial photo ${i + 1} of Hiwassee Campground and the Hiwassee River`,
+      caption: 'Hiwassee Campground from above, alongside the river',
+    })),
+  },
+  {
+    id: 'campground',
+    title: 'Around the campground',
+    photos: [
+      {
+        src: images.home,
+        alt: 'RV at a shaded campsite at Hiwassee Campground',
+        caption: 'Shaded sites under the trees',
+      },
+      ...images.gallery.map((src, i) => ({
+        src,
+        alt: `Campground photo ${i + 1}: spacious shaded campsites by the water`,
+        caption: 'Spacious campsites by the water',
+      })),
+      {
+        src: images.cta,
+        alt: 'Hiwassee River scenery near the campground',
+        caption: 'The Hiwassee River, right off the property',
+      },
+    ],
+  },
+];
+
 export const nearbyTowns = ['Charleston', 'Calhoun', 'Cleveland', 'Chattanooga', 'Athens'];
 export const nearbyEmployers = ['Wacker Polysilicon', 'Lonza', 'Olin', 'Resolute'];

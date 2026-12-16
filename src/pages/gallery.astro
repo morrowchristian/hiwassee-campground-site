@@ -1,36 +1,112 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { images } from '../data/site';
-
-const photos = [
-  ...images.aerials.map((src, i) => ({
-    src,
-    alt: `Aerial photo ${i + 1} of Hiwassee Campground and the Hiwassee River`,
-  })),
-  ...images.gallery.map((src, i) => ({
-    src,
-    alt: `Campground photo ${i + 1}: spacious shaded campsites by the water`,
-  })),
-  { src: images.home, alt: 'RV at a shaded campsite at Hiwassee Campground' },
-];
+import { site, galleryGroups } from '../data/site';
 ---
 
 <BaseLayout
   title="Gallery | Hiwassee Campground RV Resort"
-  description="Photos of Hiwassee Campground: spacious shaded campsites, fishing, kayaking, and lounging by the Hiwassee River in Georgetown, TN."
+  description="Photos of Hiwassee Campground: aerial views, spacious shaded campsites, fishing, kayaking, and lounging by the Hiwassee River in Georgetown, TN."
 >
   <section class="mx-auto max-w-6xl px-4 py-14">
     <h1 class="text-4xl font-bold text-river-800">Gallery</h1>
     <p class="mt-4 max-w-3xl text-lg">
       Spacious campsites under the trees, fishing and kayaking on the river, and plenty of
-      room to do nothing at all. This is Hiwassee Campground.
+      room to do nothing at all. This is Hiwassee Campground. Tap any photo to see it bigger.
     </p>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {photos.map((p) => (
-        <figure>
-          <img src={p.src} alt={p.alt} class="h-60 w-full rounded-xl object-cover" loading="lazy" />
-        </figure>
-      ))}
-    </div>
+
+    {galleryGroups.map((group) => (
+      <section class="mt-12" aria-labelledby={`gallery-${group.id}`}>
+        <h2 id={`gallery-${group.id}`} class="text-2xl font-bold text-river-800">{group.title}</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {group.photos.map((p) => (
+            <figure class="overflow-hidden rounded-xl bg-white shadow-sm">
+              <button
+                type="button"
+                class="lightbox-open block w-full cursor-zoom-in"
+                data-src={p.src}
+                data-caption={p.caption}
+                aria-label={`View larger: ${p.caption}`}
+              >
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  class="aspect-[4/3] w-full object-cover"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption class="px-4 py-3 text-sm text-stone-600">{p.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="mt-14 rounded-xl bg-river-900 p-8 text-center text-white shadow">
+      <h2 class="text-2xl font-bold">See it in person</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-river-100">
+        Photos only go so far. Thirteen wooded, full hook-up sites on the Hiwassee River —
+        nightly, weekly, and extended stays, plus boat &amp; RV storage on the same property.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href={site.phoneHref} class="rounded bg-sand-500 px-5 py-2.5 font-semibold text-river-900 hover:bg-sand-100">
+          Call {site.phoneDisplay}
+        </a>
+        <a href="/contact#reserve" class="rounded border border-white px-5 py-2.5 font-semibold hover:bg-white/10">
+          Request a site
+        </a>
+        <a
+          href={site.googleProfileUrl}
+          target="_blank"
+          rel="noopener"
+          class="rounded border border-white px-5 py-2.5 font-semibold hover:bg-white/10"
+        >
+          Reviews on Google
+        </a>
+      </div>
+    </section>
   </section>
+
+  <dialog
+    id="lightbox"
+    class="w-[min(92vw,64rem)] rounded-xl bg-transparent p-0 backdrop:bg-black/80"
+    aria-label="Photo viewer"
+  >
+    <figure class="overflow-hidden rounded-xl bg-white">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-full object-contain bg-black" />
+      <figcaption class="flex items-center justify-between gap-4 px-5 py-3">
+        <span id="lightbox-caption" class="text-sm text-stone-600"></span>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="shrink-0 rounded bg-river-700 px-4 py-1.5 font-semibold text-white hover:bg-river-600"
+        >
+          Close
+        </button>
+      </figcaption>
+    </figure>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+    const img = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const caption = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    document.querySelectorAll<HTMLButtonElement>('.lightbox-open').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!dialog || !img || !caption) return;
+        img.src = btn.dataset.src ?? '';
+        img.alt = btn.dataset.caption ?? '';
+        caption.textContent = btn.dataset.caption ?? '';
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  </script>
 </BaseLayout>

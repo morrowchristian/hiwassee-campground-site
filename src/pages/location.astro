@@ -1,48 +1,128 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, images, nearbyTowns, nearbyEmployers } from '../data/site';
+
+const mapEmbedUrl =
+  'https://www.google.com/maps?q=' +
+  encodeURIComponent('Hiwassee Campground, 3806 TN-58, Georgetown, TN 37336') +
+  '&output=embed';
 ---
 
 <BaseLayout
-  title="Location | Hiwassee Campground, Georgetown, TN"
+  title="Location & Directions | Hiwassee Campground, Georgetown, TN"
   description="Hiwassee Campground sits alongside the Hiwassee River at 3806 TN-58, Georgetown, TN — near Charleston, Calhoun, Cleveland, Chattanooga, and Athens."
 >
   <section class="mx-auto max-w-6xl px-4 py-14">
-    <h1 class="text-4xl font-bold text-river-800">Location</h1>
+    <h1 class="text-4xl font-bold text-river-800">Location &amp; Directions</h1>
     <p class="mt-4 max-w-3xl text-lg">
       You'll find us at <strong>{site.address}</strong>, alongside the Hiwassee River —
       close to {nearbyTowns.join(', ')}, and an easy commute to
       {nearbyEmployers.join(', ')} for extended-stay guests.
     </p>
-    <a
-      href={site.mapsUrl}
-      target="_blank"
-      rel="noopener"
-      class="mt-5 inline-block rounded bg-river-700 px-5 py-2.5 font-semibold text-white hover:bg-river-600"
-    >
-      Open in Google Maps
-    </a>
-
-    <img
-      src={images.aerials[3]}
-      alt="Aerial view of the Hiwassee River and campground"
-      class="mt-10 h-80 w-full rounded-xl object-cover"
-      loading="lazy"
-    />
-
-    <div class="mt-10 max-w-3xl space-y-4">
-      <h2 class="text-2xl font-bold text-river-800">About the Hiwassee River</h2>
-      <p>
-        The Hiwassee River begins in the mountains of North Carolina and winds through
-        southeast Tennessee, passing right by the campground. It's known for fishing,
-        kayaking, and quiet water — the kind of river you can fish in the morning and
-        lounge beside all afternoon.
-      </p>
-      <p>
-        The valley is rich in wildlife and history, from Cherokee heritage to the rail
-        lines that still follow the river. Staying here puts you in the middle of it:
-        wooded, shady sites, river access, and small Tennessee towns in every direction.
-      </p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a
+        href={site.mapsUrl}
+        target="_blank"
+        rel="noopener"
+        class="rounded bg-river-700 px-5 py-2.5 font-semibold text-white hover:bg-river-600"
+      >
+        Get directions
+      </a>
+      <a
+        href={site.googleProfileUrl}
+        target="_blank"
+        rel="noopener"
+        class="rounded border border-river-700 px-5 py-2.5 font-semibold text-river-700 hover:bg-river-50"
+      >
+        See us on Google
+      </a>
+      <a href={site.phoneHref} class="rounded border border-river-700 px-5 py-2.5 font-semibold text-river-700 hover:bg-river-50">
+        Call {site.phoneDisplay}
+      </a>
     </div>
+
+    <div class="mt-8 overflow-hidden rounded-xl shadow">
+      <iframe
+        src={mapEmbedUrl}
+        title={`Map to Hiwassee Campground, ${site.address}`}
+        class="aspect-[16/9] w-full border-0 md:aspect-[21/9]"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      <section class="rounded-xl bg-white p-8 shadow" aria-labelledby="towns-heading">
+        <h2 id="towns-heading" class="text-2xl font-bold text-river-800">Nearby towns</h2>
+        <p class="mt-3">
+          Small Tennessee towns in every direction for groceries, supplies, and a meal out
+          when you don't feel like cooking at the site.
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {nearbyTowns.map((t) => (
+            <li class="rounded-full bg-river-50 px-4 py-1.5 font-medium text-river-800">{t}, TN</li>
+          ))}
+        </ul>
+        {/* TODO(owner): add verified drive times/distances to each town if wanted —
+            do not publish estimates. */}
+      </section>
+
+      <section class="rounded-xl bg-white p-8 shadow" aria-labelledby="work-heading">
+        <h2 id="work-heading" class="text-2xl font-bold text-river-800">Here for work?</h2>
+        <p class="mt-3">
+          Extended-stay guests working at {nearbyEmployers.join(', ')} use the campground
+          as a quiet home base: wooded full hook-up sites, coin laundry on site, and good
+          sleep for shift workers — then fishing on the river on your days off.
+        </p>
+        <a href="/services" class="mt-4 inline-block font-semibold text-river-700 underline">
+          Extended-stay details
+        </a>
+      </section>
+    </div>
+
+    <section class="mt-12 overflow-hidden rounded-xl bg-river-900 text-white shadow">
+      <div class="grid md:grid-cols-2">
+        <img
+          src={images.aerials[3]}
+          alt="Aerial view of the Hiwassee River and campground"
+          class="aspect-[16/10] w-full object-cover md:aspect-auto md:h-full"
+          width="800"
+          height="500"
+          loading="lazy"
+        />
+        <div class="p-8">
+          <h2 class="text-2xl font-bold">About the Hiwassee River</h2>
+          <p class="mt-3 text-river-100">
+            The Hiwassee River begins in the mountains of North Carolina and winds through
+            southeast Tennessee, passing right by the campground. It's known for fishing,
+            kayaking, and quiet water — the kind of river you can fish in the morning and
+            lounge beside all afternoon.
+          </p>
+          <p class="mt-3 text-river-100">
+            The valley is rich in wildlife and history, from Cherokee heritage to the rail
+            lines that still follow the river. Staying here puts you in the middle of it:
+            wooded, shady sites, river and ramp access, and small Tennessee towns in
+            every direction.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-xl bg-white p-8 shadow" aria-labelledby="arrival-heading">
+      <h2 id="arrival-heading" class="text-2xl font-bold text-river-800">Before you arrive</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>Call or send a reservation request first so a site is waiting for you</li>
+        <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>Know your rig length and whether you need 30 or 50 amp service</li>
+        <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>Bring a fishing rod — the river is right here</li>
+        <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>Pets are welcome; coin laundry is on site for longer stays</li>
+      </ul>
+      {/* TODO(owner): add check-in/check-out times, arrival instructions, and any
+          gate/office details once confirmed. */}
+      <p class="mt-5">
+        Questions on the way in? Call
+        <a class="font-semibold text-river-700 underline" href={site.phoneHref}>{site.phoneDisplay}</a>.
+      </p>
+    </section>
   </section>
 </BaseLayout>
