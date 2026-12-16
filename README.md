@@ -11,8 +11,8 @@ fully static site. Live preview: https://hiwassee-campground-site.vercel.app
 | Route | Purpose |
 | --- | --- |
 | `/` | Hero, RV resort + storage offerings, amenities, location strip, gallery preview, CTA |
-| `/services` | Amenities, stay types with photos, extended-stay/workforce block, rates scaffold, storage cross-sell, FAQ |
-| `/storage` | Who storage is for, benefits, how it works, rates scaffold, campground cross-sell, storage FAQ |
+| `/services` | Amenities, stay types with photos, extended-stay/workforce block, storage cross-sell, FAQ |
+| `/storage` | Who storage is for, benefits, how it works, campground cross-sell, storage FAQ |
 | `/location` | Embedded Google Map, directions, nearby towns, employers/extended stays, Hiwassee River, arrival tips |
 | `/gallery` | Grouped photo grid (aerial views / around the campground) with captions and lightbox, CTA |
 | `/contact` | Contact details, directions, reservation-request form (FormSubmit) |
@@ -80,10 +80,6 @@ When hiwasseecampground.com points at this deployment:
   30/50 amp, guests/pets — submits via FormSubmit to
   HiwasseeCampground@gmail.com (activation TODO below). Storage inquiries use
   the same form/phone.
-- Rates scaffold on `/services` and `/storage` reads the `rates` object in
-  `src/data/site.ts`. Values are `null` until the owner provides prices, so
-  pages show "Call for current rates" — fill in e.g. `nightly: '$45'`
-  and it renders automatically. No prices are invented.
 - FAQs on `/services` and `/storage` (data in `src/data/site.ts`) answer only
   confirmed facts; unknowns (check-in times, wifi, max rig length, quiet
   hours, storage sizes/access/security) say "call us" until the owner
@@ -95,7 +91,7 @@ When hiwasseecampground.com points at this deployment:
 
 - [ ] Confirm phone (423) 650-0448 and address 3806 TN-58 with the owner —
       both are from public listings, not owner-confirmed (see `src/data/site.ts`).
-- [ ] Owner input: rates (nightly/weekly/monthly/storage) → fill `rates` in `src/data/site.ts`; check-in/out times, wifi, max rig length, quiet hours, site type (pull-through/back-in) → then update FAQ.
+- [ ] Owner input: check-in/out times, wifi, max rig length, quiet hours, site type (pull-through/back-in) → then update FAQ.
 - [ ] Owner input (storage): space sizes, covered/uncovered, access hours,
       security, minimum term, drop-off/pick-up process → then update storage
       FAQ and "How it works" copy.

@@ -44,17 +44,6 @@ export const amenities = [
   'Boating ramp access',
 ];
 
-// Rates scaffold — owner input needed. Fill in real prices (e.g. '$45') and
-// the Services page renders them automatically. While a value is null the
-// page shows "Call for current rates" instead of inventing a number.
-// TODO(owner): nightly / weekly / monthly site rates + storage rate.
-export const rates: Record<string, string | null> = {
-  nightly: null,
-  weekly: null,
-  monthly: null,
-  storage: null,
-};
-
 // FAQ answers use only confirmed facts. Unknowns (check-in times, wifi,
 // max rig length, quiet hours) intentionally say "call us" — do not fill
 // in specifics until the owner confirms them.
@@ -65,7 +54,7 @@ export const faqs = [
   },
   {
     q: 'Can I stay monthly or long-term?',
-    a: 'Yes — nightly, weekly, and extended stays are all welcome. Extended-stay guests working near Wacker Polysilicon, Lonza, Olin, or Resolute get a quiet, shaded site with full hook-ups and coin laundry on site. Call for the current monthly rate.',
+    a: 'Yes — nightly, weekly, and extended stays are all welcome. Extended-stay guests working near Wacker Polysilicon, Lonza, Olin, or Resolute get a quiet, shaded site with full hook-ups and coin laundry on site. Call us to talk through a longer stay.',
   },
   {
     q: 'Are pets allowed?',
@@ -81,7 +70,7 @@ export const faqs = [
   },
   {
     q: 'Do you offer boat or RV storage?',
-    a: 'Yes — Hiwassee Boat & RV Storage is on the same property, so you can store your boat or RV close to the water between trips. See the Storage page or call for current availability and rates.',
+    a: 'Yes — Hiwassee Boat & RV Storage is on the same property, so you can store your boat or RV close to the water between trips. See the Storage page or call to check availability.',
   },
   {
     q: 'Where are you located?',
@@ -97,15 +86,15 @@ export const faqs = [
 // uncovered, access hours, and security details are NOT confirmed, so those
 // answers say "call us" instead of inventing gated/camera/covered claims.
 // TODO(owner): storage space sizes, covered/uncovered, access hours,
-// security, minimum term, and rate — then replace the call-us answers.
+// security, and minimum term — then replace the call-us answers.
 export const storageFaqs = [
   {
     q: 'What can I store here?',
     a: 'Boats and RVs. Storage is on the campground property alongside the Hiwassee River, with boating ramp access. Call with what you are storing and we will confirm we have room for it.',
   },
   {
-    q: 'How much does storage cost?',
-    a: 'Call (423) 650-0448 for current storage rates and availability — pricing depends on what you are storing and for how long.',
+    q: 'How do I get a storage quote?',
+    a: 'Call (423) 650-0448 and tell us what you are storing and for how long — we will give you a straight answer.',
   },
   {
     q: 'What size spaces do you have? Is it covered?',
@@ -121,7 +110,7 @@ export const storageFaqs = [
   },
   {
     q: 'How do I reserve a storage space?',
-    a: 'Call (423) 650-0448 or send the form on the Contact page with what you are storing, and we will reply with availability and pricing.',
+    a: 'Call (423) 650-0448 or send the form on the Contact page with what you are storing, and we will reply with availability.',
   },
 ];
 

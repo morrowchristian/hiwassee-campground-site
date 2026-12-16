@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, images, rates, storageFaqs } from '../data/site';
+import { site, images, storageFaqs } from '../data/site';
 
 const whoFor = [
   {
@@ -30,7 +30,7 @@ const steps = [
   },
   {
     title: '2. Reserve your space',
-    body: 'We confirm availability and current storage rates, and set aside a space for you. No online booking maze, just a straight answer.',
+    body: 'We confirm availability and set aside a space for you. No online booking maze, just a straight answer.',
   },
   {
     title: '3. Drop off and go',
@@ -91,14 +91,6 @@ const steps = [
         <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>Georgetown, TN — an easy drive from Cleveland and Chattanooga</li>
         <li><span class="mr-2 text-river-600" aria-hidden="true">✓</span>Combine storage with nightly, weekly, or extended campsite stays</li>
       </ul>
-      <p class="mt-5">
-        Storage rate:
-        {rates.storage ?? (
-          <a class="font-semibold text-river-700 underline" href={site.phoneHref}>
-            call for current storage rates
-          </a>
-        )}
-      </p>
     </section>
 
     <section class="mt-12" aria-labelledby="how-heading">

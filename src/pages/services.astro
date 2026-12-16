@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, images, amenities, nearbyEmployers, rates, faqs } from '../data/site';
+import { site, images, amenities, nearbyEmployers, faqs } from '../data/site';
 
 const stayTypes = [
   {
@@ -21,13 +21,6 @@ const stayTypes = [
     alt: 'Aerial view of the wooded campground sites',
     body: `Working in the area? We're near ${nearbyEmployers.join(', ')}, and extended-stay guests get a quiet home base with full hook-ups — not a gravel lot.`,
   },
-];
-
-const rateRows = [
-  { label: 'Nightly', value: rates.nightly },
-  { label: 'Weekly', value: rates.weekly },
-  { label: 'Monthly / extended stay', value: rates.monthly },
-  { label: 'Boat & RV storage', value: rates.storage },
 ];
 ---
 
@@ -54,7 +47,7 @@ const rateRows = [
     <div class="mt-12 grid gap-6 md:grid-cols-3">
       {stayTypes.map((s) => (
         <article class="overflow-hidden rounded-xl bg-white shadow">
-          <img src={s.img} alt={s.alt} class="h-44 w-full object-cover" loading="lazy" />
+          <img src={s.img} alt={s.alt} class="aspect-[16/10] w-full object-cover" width="800" height="500" loading="lazy" />
           <div class="p-6">
             <h2 class="text-xl font-bold text-river-800">{s.title}</h2>
             <p class="mt-2">{s.body}</p>
@@ -68,7 +61,9 @@ const rateRows = [
         <img
           src={images.aerials[3]}
           alt="Aerial view of Hiwassee Campground and the river"
-          class="h-64 w-full object-cover md:h-full"
+          class="aspect-[16/10] w-full object-cover md:aspect-auto md:h-full"
+          width="800"
+          height="500"
           loading="lazy"
         />
         <div class="p-8">
@@ -87,7 +82,7 @@ const rateRows = [
           </ul>
           <div class="mt-6 flex flex-wrap gap-3">
             <a href={site.phoneHref} class="rounded bg-sand-500 px-5 py-2.5 font-semibold text-river-900 hover:bg-sand-100">
-              Call for the monthly rate
+              Call to reserve
             </a>
             <a href="/contact#reserve" class="rounded border border-white px-5 py-2.5 font-semibold hover:bg-white/10">
               Request a site
@@ -97,31 +92,20 @@ const rateRows = [
       </div>
     </section>
 
-    <section class="mt-12" aria-labelledby="rates-heading">
-      <h2 id="rates-heading" class="text-3xl font-bold text-river-800">Rates</h2>
-      <div class="mt-5 overflow-hidden rounded-xl bg-white shadow">
-        <table class="w-full text-left">
-          <tbody>
-            {rateRows.map((r) => (
-              <tr class="border-b border-stone-100 last:border-0">
-                <th scope="row" class="px-5 py-4 font-semibold">{r.label}</th>
-                <td class="px-5 py-4">
-                  {r.value ?? (
-                    <a class="font-semibold text-river-700 underline" href={site.phoneHref}>
-                      Call for current rates
-                    </a>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-3 text-sm text-stone-600">
-        Rates and availability change with the season — call
-        <a class="font-semibold text-river-700 underline" href={site.phoneHref}>{site.phoneDisplay}</a>
-        or <a class="font-semibold text-river-700 underline" href="/contact#reserve">send a reservation request</a>.
+    <section class="mt-12 rounded-xl bg-white p-8 text-center shadow">
+      <h2 class="text-2xl font-bold text-river-800">Ready to stay?</h2>
+      <p class="mx-auto mt-2 max-w-2xl">
+        Sites are limited to 13, so call ahead or send a reservation request with your
+        dates and rig size and we will reply with availability.
       </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <a href={site.phoneHref} class="rounded bg-river-700 px-5 py-2.5 font-semibold text-white hover:bg-river-600">
+          Call {site.phoneDisplay}
+        </a>
+        <a href="/contact#reserve" class="rounded border border-river-700 px-5 py-2.5 font-semibold text-river-700 hover:bg-river-50">
+          Request a site
+        </a>
+      </div>
     </section>
 
     <section class="mt-12 rounded-xl bg-white p-8 shadow">
