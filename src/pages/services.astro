@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { amenities, nearbyEmployers } from '../data/site';
+---
+
+<BaseLayout
+  title="Services & Amenities | Hiwassee Campground RV Resort"
+  description="Full hook-up RV sites with 30 & 50 amp service, pet friendly, coin laundry, fishing and boating ramp access. Nightly, weekly, and extended stays in Georgetown, TN."
+>
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <h1 class="text-4xl font-bold text-river-800">Services &amp; Amenities</h1>
+    <p class="mt-4 max-w-3xl text-lg">
+      Hiwassee Campground is a small RV resort alongside the Hiwassee River: 13 wooded,
+      shady sites built for a quiet stay, whether you're passing through for a night,
+      settling in for a week, or here for an extended work assignment.
+    </p>
+
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {amenities.map((a) => (
+        <li class="rounded-lg bg-white px-4 py-3 font-medium shadow-sm">{a}</li>
+      ))}
+    </ul>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <article class="rounded-xl bg-white p-6 shadow">
+        <h2 class="text-xl font-bold text-river-800">Nightly stays</h2>
+        <p class="mt-2">
+          A shaded, full hook-up site for the night with room to stretch out, walk the dog,
+          and cast a line in the river before dinner.
+        </p>
+      </article>
+      <article class="rounded-xl bg-white p-6 shadow">
+        <h2 class="text-xl font-bold text-river-800">Weekly stays</h2>
+        <p class="mt-2">
+          A week of fishing, kayaking, and lounging by the water, with coin laundry on site
+          and towns like Cleveland and Athens a short drive away for supplies.
+        </p>
+      </article>
+      <article class="rounded-xl bg-white p-6 shadow">
+        <h2 class="text-xl font-bold text-river-800">Extended stays</h2>
+        <p class="mt-2">
+          Working in the area? We're near {nearbyEmployers.join(', ')}, and extended-stay
+          guests get a quiet home base with full hook-ups — not a gravel lot.
+        </p>
+      </article>
+    </div>
+
+    <p class="mt-10 max-w-3xl">
+      <!-- TODO: Add nightly/weekly/monthly rates once confirmed with the campground. -->
+      Rates and availability change with the season — <a class="font-semibold text-river-700 underline" href="/contact">contact us</a>
+      for current pricing and to reserve a site.
+    </p>
+  </section>
+</BaseLayout>

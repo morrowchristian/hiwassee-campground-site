@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-river-50: #f2f7f4;
+  --color-river-100: #e0ede4;
+  --color-river-600: #2f6b4f;
+  --color-river-700: #26573f;
+  --color-river-800: #1d4432;
+  --color-river-900: #153325;
+  --color-sand-100: #f7f1e3;
+  --color-sand-500: #c49a52;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-river-50 text-stone-800 antialiased;
+}

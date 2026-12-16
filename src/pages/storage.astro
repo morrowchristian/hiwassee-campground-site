@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { images } from '../data/site';
+---
+
+<BaseLayout
+  title="Boat & RV Storage | Hiwassee Boat & RV Storage, Georgetown TN"
+  description="Boat and RV storage at Hiwassee Campground in Georgetown, TN — keep your boat or RV by the Hiwassee River, minutes from the ramp."
+>
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <h1 class="text-4xl font-bold text-river-800">Boat &amp; RV Storage</h1>
+    <p class="mt-4 max-w-3xl text-lg">
+      Hiwassee Boat &amp; RV Storage shares the campground property on State Hwy 58 in
+      Georgetown, so your boat or RV waits for you right where you use it — alongside the
+      Hiwassee River, with ramp access nearby.
+    </p>
+
+    <img
+      src={images.aerials[1]}
+      alt="Aerial view of Hiwassee Campground and storage area by the river"
+      class="mt-8 h-80 w-full rounded-xl object-cover"
+      loading="lazy"
+    />
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <article class="rounded-xl bg-white p-6 shadow">
+        <h2 class="text-xl font-bold text-river-800">Boat storage</h2>
+        <p class="mt-2">
+          Store your boat near the water instead of towing it back and forth every weekend.
+          Launch for fishing or a day on the river, then park it back at the campground.
+        </p>
+      </article>
+      <article class="rounded-xl bg-white p-6 shadow">
+        <h2 class="text-xl font-bold text-river-800">RV storage</h2>
+        <p class="mt-2">
+          Between trips, keep your RV on a wooded property with people around, instead of a
+          driveway or an empty lot. Pair storage with a campsite stay when you come back.
+        </p>
+      </article>
+    </div>
+
+    <p class="mt-10 max-w-3xl">
+      <!-- TODO: Confirm storage sizes, covered/uncovered options, access hours, and rates. -->
+      Storage space is limited. <a class="font-semibold text-river-700 underline" href="/contact">Contact us</a>
+      with what you're storing and we'll confirm availability and pricing.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { images } from '../data/site';
+
+const photos = [
+  ...images.aerials.map((src, i) => ({
+    src,
+    alt: `Aerial photo ${i + 1} of Hiwassee Campground and the Hiwassee River`,
+  })),
+  ...images.gallery.map((src, i) => ({
+    src,
+    alt: `Campground photo ${i + 1}: spacious shaded campsites by the water`,
+  })),
+  { src: images.home, alt: 'RV at a shaded campsite at Hiwassee Campground' },
+];
+---
+
+<BaseLayout
+  title="Gallery | Hiwassee Campground RV Resort"
+  description="Photos of Hiwassee Campground: spacious shaded campsites, fishing, kayaking, and lounging by the Hiwassee River in Georgetown, TN."
+>
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <h1 class="text-4xl font-bold text-river-800">Gallery</h1>
+    <p class="mt-4 max-w-3xl text-lg">
+      Spacious campsites under the trees, fishing and kayaking on the river, and plenty of
+      room to do nothing at all. This is Hiwassee Campground.
+    </p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {photos.map((p) => (
+        <figure>
+          <img src={p.src} alt={p.alt} class="h-60 w-full rounded-xl object-cover" loading="lazy" />
+        </figure>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
