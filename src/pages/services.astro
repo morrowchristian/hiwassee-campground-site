@@ -1,6 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { amenities, nearbyEmployers } from '../data/site';
+import { site, images, amenities, nearbyEmployers, rates, faqs } from '../data/site';
+
+const stayTypes = [
+  {
+    title: 'Nightly stays',
+    img: images.gallery[0],
+    alt: 'Shaded campsite at Hiwassee Campground',
+    body: 'A shaded, full hook-up site for the night with room to stretch out, walk the dog, and cast a line in the river before dinner.',
+  },
+  {
+    title: 'Weekly stays',
+    img: images.gallery[1],
+    alt: 'Campground grounds beside the Hiwassee River',
+    body: 'A week of fishing, kayaking, and lounging by the water, with coin laundry on site and towns like Cleveland and Athens a short drive away for supplies.',
+  },
+  {
+    title: 'Extended stays',
+    img: images.aerials[1],
+    alt: 'Aerial view of the wooded campground sites',
+    body: `Working in the area? We're near ${nearbyEmployers.join(', ')}, and extended-stay guests get a quiet home base with full hook-ups — not a gravel lot.`,
+  },
+];
+
+const rateRows = [
+  { label: 'Nightly', value: rates.nightly },
+  { label: 'Weekly', value: rates.weekly },
+  { label: 'Monthly / extended stay', value: rates.monthly },
+  { label: 'Boat & RV storage', value: rates.storage },
+];
 ---
 
 <BaseLayout
@@ -17,38 +45,112 @@ import { amenities, nearbyEmployers } from '../data/site';
 
     <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {amenities.map((a) => (
-        <li class="rounded-lg bg-white px-4 py-3 font-medium shadow-sm">{a}</li>
+        <li class="rounded-lg bg-white px-4 py-3 font-medium shadow-sm">
+          <span class="mr-2 text-river-600" aria-hidden="true">✓</span>{a}
+        </li>
       ))}
     </ul>
 
     <div class="mt-12 grid gap-6 md:grid-cols-3">
-      <article class="rounded-xl bg-white p-6 shadow">
-        <h2 class="text-xl font-bold text-river-800">Nightly stays</h2>
-        <p class="mt-2">
-          A shaded, full hook-up site for the night with room to stretch out, walk the dog,
-          and cast a line in the river before dinner.
-        </p>
-      </article>
-      <article class="rounded-xl bg-white p-6 shadow">
-        <h2 class="text-xl font-bold text-river-800">Weekly stays</h2>
-        <p class="mt-2">
-          A week of fishing, kayaking, and lounging by the water, with coin laundry on site
-          and towns like Cleveland and Athens a short drive away for supplies.
-        </p>
-      </article>
-      <article class="rounded-xl bg-white p-6 shadow">
-        <h2 class="text-xl font-bold text-river-800">Extended stays</h2>
-        <p class="mt-2">
-          Working in the area? We're near {nearbyEmployers.join(', ')}, and extended-stay
-          guests get a quiet home base with full hook-ups — not a gravel lot.
-        </p>
-      </article>
+      {stayTypes.map((s) => (
+        <article class="overflow-hidden rounded-xl bg-white shadow">
+          <img src={s.img} alt={s.alt} class="h-44 w-full object-cover" loading="lazy" />
+          <div class="p-6">
+            <h2 class="text-xl font-bold text-river-800">{s.title}</h2>
+            <p class="mt-2">{s.body}</p>
+          </div>
+        </article>
+      ))}
     </div>
 
-    <p class="mt-10 max-w-3xl">
-      <!-- TODO: Add nightly/weekly/monthly rates once confirmed with the campground. -->
-      Rates and availability change with the season — <a class="font-semibold text-river-700 underline" href="/contact">contact us</a>
-      for current pricing and to reserve a site.
-    </p>
+    <section class="mt-12 overflow-hidden rounded-xl bg-river-900 text-white shadow">
+      <div class="grid md:grid-cols-2">
+        <img
+          src={images.aerials[3]}
+          alt="Aerial view of Hiwassee Campground and the river"
+          class="h-64 w-full object-cover md:h-full"
+          loading="lazy"
+        />
+        <div class="p-8">
+          <h2 class="text-2xl font-bold">Here for work? Stay monthly.</h2>
+          <p class="mt-3 text-river-100">
+            Crews and contractors working near {nearbyEmployers.join(', ')} stay with us
+            for weeks or months at a time. You get a quiet, shaded, full hook-up site —
+            good sleep for shift workers — with coin laundry on site and the river for
+            your days off, instead of a gravel lot or a motel room.
+          </p>
+          <ul class="mt-4 space-y-1.5 text-river-100">
+            <li><span class="mr-2" aria-hidden="true">✓</span>Full hook-ups, 30 &amp; 50 amp</li>
+            <li><span class="mr-2" aria-hidden="true">✓</span>Coin laundry on site</li>
+            <li><span class="mr-2" aria-hidden="true">✓</span>Pet friendly</li>
+            <li><span class="mr-2" aria-hidden="true">✓</span>Boat &amp; RV storage on the same property</li>
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href={site.phoneHref} class="rounded bg-sand-500 px-5 py-2.5 font-semibold text-river-900 hover:bg-sand-100">
+              Call for the monthly rate
+            </a>
+            <a href="/contact#reserve" class="rounded border border-white px-5 py-2.5 font-semibold hover:bg-white/10">
+              Request a site
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="rates-heading">
+      <h2 id="rates-heading" class="text-3xl font-bold text-river-800">Rates</h2>
+      <div class="mt-5 overflow-hidden rounded-xl bg-white shadow">
+        <table class="w-full text-left">
+          <tbody>
+            {rateRows.map((r) => (
+              <tr class="border-b border-stone-100 last:border-0">
+                <th scope="row" class="px-5 py-4 font-semibold">{r.label}</th>
+                <td class="px-5 py-4">
+                  {r.value ?? (
+                    <a class="font-semibold text-river-700 underline" href={site.phoneHref}>
+                      Call for current rates
+                    </a>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-sm text-stone-600">
+        Rates and availability change with the season — call
+        <a class="font-semibold text-river-700 underline" href={site.phoneHref}>{site.phoneDisplay}</a>
+        or <a class="font-semibold text-river-700 underline" href="/contact#reserve">send a reservation request</a>.
+      </p>
+    </section>
+
+    <section class="mt-12 rounded-xl bg-white p-8 shadow">
+      <h2 class="text-2xl font-bold text-river-800">Staying a while? Store the boat next door.</h2>
+      <p class="mt-2 max-w-3xl">
+        {site.storageName} is on the same property as the campground, minutes from the
+        river ramp — keep your boat or RV close to the water between trips instead of
+        hauling it home.
+      </p>
+      <a href="/storage" class="mt-4 inline-block font-semibold text-river-700 underline">
+        Boat &amp; RV storage details
+      </a>
+    </section>
+
+    <section class="mt-12" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="text-3xl font-bold text-river-800">Frequently asked questions</h2>
+      <div class="mt-5 space-y-3">
+        {faqs.map((f) => (
+          <details class="rounded-xl bg-white px-5 py-4 shadow-sm">
+            <summary class="cursor-pointer font-semibold text-river-800">{f.q}</summary>
+            <p class="mt-2">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mt-4">
+        Something else? Call
+        <a class="font-semibold text-river-700 underline" href={site.phoneHref}>{site.phoneDisplay}</a>
+        or <a class="font-semibold text-river-700 underline" href="/contact">send us a message</a>.
+      </p>
+    </section>
   </section>
 </BaseLayout>

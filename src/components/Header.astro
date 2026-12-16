@@ -38,6 +38,12 @@ const path = Astro.url.pathname;
         ))}
       </ul>
     </nav>
+    <a
+      href={site.phoneHref}
+      class="rounded bg-sand-500 px-4 py-2 text-sm font-semibold text-river-900 hover:bg-sand-100"
+    >
+      Call to Reserve · {site.phoneDisplay}
+    </a>
   </div>
   <div class="bg-river-800">
     <p class="mx-auto max-w-6xl px-4 py-1.5 text-xs text-river-100">

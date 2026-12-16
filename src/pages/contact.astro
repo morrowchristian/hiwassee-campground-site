@@ -37,46 +37,93 @@ import { site } from '../data/site';
           </a>
         </p>
         <p class="mt-6 max-w-md">
-          Asking about a nightly site, an extended stay, or boat/RV storage? Send the form
-          or email us directly — include your dates and rig size and we'll reply with
-          availability.
+          Asking about a nightly site, an extended stay, or boat/RV storage? Call us, or
+          send the reservation request form with your dates and rig size and we'll reply
+          with availability.
         </p>
       </div>
 
       <!-- TODO: Point this at the real FormSubmit endpoint for the campground's
            inbox (https://formsubmit.co/HiwasseeCampground@gmail.com) and complete
-           the one-time activation email before launch. -->
+           the one-time activation email before launch. Until activation,
+           submissions will not land in the inbox. -->
       <form
+        id="reserve"
         action="https://formsubmit.co/HiwasseeCampground@gmail.com"
         method="POST"
-        class="rounded-xl bg-white p-6 shadow"
+        class="scroll-mt-24 rounded-xl bg-white p-6 shadow"
       >
-        <input type="hidden" name="_subject" value="Hiwassee Campground website inquiry" />
-        <label class="block">
+        <input type="hidden" name="_subject" value="Hiwassee Campground reservation request" />
+        <h2 class="text-xl font-bold text-river-800">Request a site</h2>
+        <p class="mt-1 text-sm text-stone-600">
+          Tell us your dates and rig — we'll reply with availability. Prefer to talk?
+          Call <a class="font-semibold text-river-700 underline" href={site.phoneHref}>{site.phoneDisplay}</a>.
+        </p>
+        <label class="mt-4 block">
           <span class="font-medium">Name</span>
           <input name="name" required class="mt-1 w-full rounded border border-stone-300 px-3 py-2" autocomplete="name" />
         </label>
-        <label class="mt-4 block">
-          <span class="font-medium">Email</span>
-          <input type="email" name="email" required class="mt-1 w-full rounded border border-stone-300 px-3 py-2" autocomplete="email" />
-        </label>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="font-medium">Email</span>
+            <input type="email" name="email" required class="mt-1 w-full rounded border border-stone-300 px-3 py-2" autocomplete="email" />
+          </label>
+          <label class="block">
+            <span class="font-medium">Phone</span>
+            <input type="tel" name="phone" class="mt-1 w-full rounded border border-stone-300 px-3 py-2" autocomplete="tel" />
+          </label>
+        </div>
         <label class="mt-4 block">
           <span class="font-medium">I'm interested in</span>
           <select name="interest" class="mt-1 w-full rounded border border-stone-300 px-3 py-2">
             <option>Nightly / weekly site</option>
-            <option>Extended stay</option>
+            <option>Extended / monthly stay</option>
             <option>Boat storage</option>
             <option>RV storage</option>
             <option>Something else</option>
           </select>
         </label>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="font-medium">Arrival date</span>
+            <input type="date" name="arrival_date" class="mt-1 w-full rounded border border-stone-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="font-medium">Departure date</span>
+            <input type="date" name="departure_date" class="mt-1 w-full rounded border border-stone-300 px-3 py-2" />
+          </label>
+        </div>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="font-medium">Rig type &amp; length</span>
+            <input name="rig" placeholder="e.g. 32 ft fifth wheel" class="mt-1 w-full rounded border border-stone-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="font-medium">Hook-up needed</span>
+            <select name="amp_service" class="mt-1 w-full rounded border border-stone-300 px-3 py-2">
+              <option>30 amp</option>
+              <option>50 amp</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+        </div>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="font-medium">Guests</span>
+            <input type="number" name="guests" min="1" class="mt-1 w-full rounded border border-stone-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="font-medium">Pets</span>
+            <input name="pets" placeholder="e.g. 1 dog" class="mt-1 w-full rounded border border-stone-300 px-3 py-2" />
+          </label>
+        </div>
         <label class="mt-4 block">
           <span class="font-medium">Message</span>
-          <textarea name="message" rows="5" required class="mt-1 w-full rounded border border-stone-300 px-3 py-2"
-            placeholder="Dates, rig size, hook-up needs…"></textarea>
+          <textarea name="message" rows="4" class="mt-1 w-full rounded border border-stone-300 px-3 py-2"
+            placeholder="Anything else we should know…"></textarea>
         </label>
         <button type="submit" class="mt-5 rounded bg-river-700 px-5 py-2.5 font-semibold text-white hover:bg-river-600">
-          Send message
+          Send reservation request
         </button>
       </form>
     </div>

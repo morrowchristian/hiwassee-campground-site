@@ -11,11 +11,11 @@ fully static site.
 | Route | Purpose |
 | --- | --- |
 | `/` | Hero, RV resort + storage offerings, amenities, location strip, gallery preview, CTA |
-| `/services` | Amenities, nightly / weekly / extended stays |
+| `/services` | Amenities, stay types with photos, extended-stay/workforce block, rates scaffold, storage cross-sell, FAQ |
 | `/storage` | Boat & RV storage |
 | `/location` | Address, directions, Hiwassee River background |
 | `/gallery` | Aerial and campground photos |
-| `/contact` | Contact details, directions, inquiry form (FormSubmit) |
+| `/contact` | Contact details, directions, reservation-request form (FormSubmit) |
 
 Site facts (address, email, amenities, image URLs) live in `src/data/site.ts` — edit there
 and every page updates.
@@ -70,11 +70,26 @@ When hiwasseecampground.com points at this deployment:
    and other listings).
 4. Submit the sitemap in Google Search Console.
 
+## Conversion features
+
+- Sticky mobile call bar (Call to Reserve / Request a Site) + header
+  "Call to Reserve" button, tap-to-call (423) 650-0448.
+- Reservation-request form on `/contact#reserve`: dates, rig type/length,
+  30/50 amp, guests/pets — submits via FormSubmit to
+  HiwasseeCampground@gmail.com (activation TODO below).
+- Rates scaffold on `/services` reads the `rates` object in
+  `src/data/site.ts`. Values are `null` until the owner provides prices, so
+  the page shows "Call for current rates" — fill in e.g. `nightly: '$45'`
+  and it renders automatically. No prices are invented.
+- FAQ on `/services` (data in `src/data/site.ts`) answers only confirmed
+  facts; unknowns (check-in times, wifi, max rig length, quiet hours) say
+  "call us" until the owner confirms specifics.
+
 ## TODO before launch
 
 - [ ] Confirm phone (423) 650-0448 and address 3806 TN-58 with the owner —
       both are from public listings, not owner-confirmed (see `src/data/site.ts`).
-- [ ] Add rates/pricing (nightly, weekly, extended stay, storage) once confirmed.
+- [ ] Owner input: rates (nightly/weekly/monthly/storage) → fill `rates` in `src/data/site.ts`; check-in/out times, wifi, max rig length, quiet hours, site type (pull-through/back-in) → then update FAQ.
 - [ ] Decide on online booking/reservations vs. email inquiries.
 - [ ] Replace hotlinked WordPress images with owned copies in `public/`.
 - [ ] Activate the FormSubmit endpoint for the contact form (one-time email click),

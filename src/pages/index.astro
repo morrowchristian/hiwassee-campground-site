@@ -24,8 +24,8 @@ import { site, images, amenities, nearbyTowns } from '../data/site';
           hook-ups, fishing and boating at your doorstep, and boat &amp; RV storage on site.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/contact" class="rounded bg-sand-500 px-5 py-2.5 font-semibold text-river-900 hover:bg-sand-100">
-            Ask about a site
+          <a href="/contact#reserve" class="rounded bg-sand-500 px-5 py-2.5 font-semibold text-river-900 hover:bg-sand-100">
+            Request a site
           </a>
           <a href="/services" class="rounded border border-white px-5 py-2.5 font-semibold hover:bg-white/10">
             See amenities
@@ -67,7 +67,7 @@ import { site, images, amenities, nearbyTowns } from '../data/site';
       <h2 class="text-3xl font-bold text-river-800">Amenities</h2>
       <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {amenities.map((a) => (
-          <li class="rounded-lg bg-river-50 px-4 py-3 font-medium">{a}</li>
+          <li class="rounded-lg bg-river-50 px-4 py-3 font-medium"><span class="mr-2 text-river-600" aria-hidden="true">✓</span>{a}</li>
         ))}
       </ul>
     </div>
@@ -95,6 +95,24 @@ import { site, images, amenities, nearbyTowns } from '../data/site';
       ))}
     </div>
     <a href="/gallery" class="mt-4 inline-block font-semibold text-river-700 underline">View the gallery</a>
+  </section>
+
+  <section class="bg-white py-14">
+    <div class="mx-auto max-w-6xl px-4 text-center">
+      <h2 class="text-3xl font-bold text-river-800">See what guests say</h2>
+      <p class="mx-auto mt-3 max-w-2xl">
+        Reviews, photos, and directions are on our Google listing. Stayed with us
+        before? A review there helps the next traveler find a quiet site on the river.
+      </p>
+      <a
+        href={site.googleProfileUrl}
+        target="_blank"
+        rel="noopener"
+        class="mt-5 inline-block rounded bg-river-700 px-5 py-2.5 font-semibold text-white hover:bg-river-600"
+      >
+        Read reviews on Google
+      </a>
+    </div>
   </section>
 
   <section class="relative">

@@ -70,5 +70,15 @@ const structuredData = {
       <slot />
     </main>
     <Footer />
+    <!-- Sticky mobile call bar: tap-to-call + reservation form. Hidden on md+. -->
+    <div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 md:hidden" role="navigation" aria-label="Quick actions">
+      <a href={site.phoneHref} class="bg-sand-500 py-3.5 text-center font-semibold text-river-900">
+        Call to Reserve
+      </a>
+      <a href="/contact#reserve" class="bg-river-700 py-3.5 text-center font-semibold text-white">
+        Request a Site
+      </a>
+    </div>
+    <div class="h-12 md:hidden" aria-hidden="true"></div>
   </body>
 </html>
