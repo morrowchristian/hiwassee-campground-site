@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact | Hiwassee Campground RV Resort & Storage"
+  description="Contact Hiwassee Campground at 3806 State Hwy 58 S, Georgetown, TN 37336. Email HiwasseeCampground@gmail.com about sites, extended stays, and boat/RV storage."
+>
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <h1 class="text-4xl font-bold text-river-800">Contact</h1>
+    <div class="mt-8 grid gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold text-river-800">Hiwassee Campground</h2>
+        <address class="mt-4 space-y-2 not-italic">
+          <p>{site.address}</p>
+          <p>Email: <a class="font-semibold text-river-700 underline" href={`mailto:${site.email}`}>{site.email}</a></p>
+          <!-- TODO: Confirm phone number; the current site shows an 11-digit number after +1. -->
+          <p>Phone: {site.phoneDisplay}</p>
+        </address>
+        <a
+          href={site.mapsUrl}
+          target="_blank"
+          rel="noopener"
+          class="mt-5 inline-block rounded bg-river-700 px-5 py-2.5 font-semibold text-white hover:bg-river-600"
+        >
+          Get directions
+        </a>
+        <p class="mt-6 max-w-md">
+          Asking about a nightly site, an extended stay, or boat/RV storage? Send the form
+          or email us directly — include your dates and rig size and we'll reply with
+          availability.
+        </p>
+      </div>
+
+      <!-- TODO: Point this at the real FormSubmit endpoint for the campground's
+           inbox (https://formsubmit.co/HiwasseeCampground@gmail.com) and complete
+           the one-time activation email before launch. -->
+      <form
+        action="https://formsubmit.co/HiwasseeCampground@gmail.com"
+        method="POST"
+        class="rounded-xl bg-white p-6 shadow"
+      >
+        <input type="hidden" name="_subject" value="Hiwassee Campground website inquiry" />
+        <label class="block">
+          <span class="font-medium">Name</span>
+          <input name="name" required class="mt-1 w-full rounded border border-stone-300 px-3 py-2" autocomplete="name" />
+        </label>
+        <label class="mt-4 block">
+          <span class="font-medium">Email</span>
+          <input type="email" name="email" required class="mt-1 w-full rounded border border-stone-300 px-3 py-2" autocomplete="email" />
+        </label>
+        <label class="mt-4 block">
+          <span class="font-medium">I'm interested in</span>
+          <select name="interest" class="mt-1 w-full rounded border border-stone-300 px-3 py-2">
+            <option>Nightly / weekly site</option>
+            <option>Extended stay</option>
+            <option>Boat storage</option>
+            <option>RV storage</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label class="mt-4 block">
+          <span class="font-medium">Message</span>
+          <textarea name="message" rows="5" required class="mt-1 w-full rounded border border-stone-300 px-3 py-2"
+            placeholder="Dates, rig size, hook-up needs…"></textarea>
+        </label>
+        <button type="submit" class="mt-5 rounded bg-river-700 px-5 py-2.5 font-semibold text-white hover:bg-river-600">
+          Send message
+        </button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

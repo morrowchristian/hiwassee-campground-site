@@ -1,0 +1,47 @@
+---
+import { site, images } from '../data/site';
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/storage', label: 'Boat & RV Storage' },
+  { href: '/location', label: 'Location' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="bg-river-900 text-white">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="flex items-center gap-3">
+      <img src={images.logo} alt="Hiwassee Campground logo" class="h-12 w-auto" loading="eager" />
+      <span class="leading-tight">
+        <span class="block text-lg font-bold">Hiwassee Campground</span>
+        <span class="block text-sm text-river-100">RV Resort &amp; Boat/RV Storage</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={path === l.href ? 'page' : undefined}
+              class:list={[
+                'hover:text-sand-100',
+                path === l.href && 'text-sand-100 underline underline-offset-4',
+              ]}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <div class="bg-river-800">
+    <p class="mx-auto max-w-6xl px-4 py-1.5 text-xs text-river-100">
+      {site.address} · <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </div>
+</header>

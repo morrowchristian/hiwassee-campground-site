@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, images, amenities, nearbyTowns } from '../data/site';
+---
+
+<BaseLayout
+  title="Hiwassee Campground RV Resort & Boat/RV Storage | Georgetown, TN"
+  description="13 wooded, shady RV sites on the Hiwassee River in Georgetown, TN. Full hook-ups, 30 & 50 amp, pet friendly, fishing and boating ramp access. Nightly, weekly, and extended stays, plus boat & RV storage."
+>
+  <section class="relative">
+    <img
+      src={images.hero}
+      alt="Aerial view of Hiwassee Campground beside the Hiwassee River"
+      class="h-[70vh] min-h-[420px] w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-river-900/55"></div>
+    <div class="absolute inset-0 flex items-center">
+      <div class="mx-auto w-full max-w-6xl px-4 text-white">
+        <h1 class="max-w-2xl text-4xl font-bold sm:text-5xl">
+          Shady sites on the Hiwassee River
+        </h1>
+        <p class="mt-4 max-w-xl text-lg">
+          A small, quiet RV resort in Georgetown, Tennessee — 13 wooded sites with full
+          hook-ups, fishing and boating at your doorstep, and boat &amp; RV storage on site.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/contact" class="rounded bg-sand-500 px-5 py-2.5 font-semibold text-river-900 hover:bg-sand-100">
+            Ask about a site
+          </a>
+          <a href="/services" class="rounded border border-white px-5 py-2.5 font-semibold hover:bg-white/10">
+            See amenities
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <div class="grid gap-6 md:grid-cols-2">
+      <article class="overflow-hidden rounded-xl bg-white shadow">
+        <img src={images.home} alt="RV parked at a shaded campsite" class="h-56 w-full object-cover" loading="lazy" />
+        <div class="p-6">
+          <h2 class="text-2xl font-bold text-river-800">RV Resort</h2>
+          <p class="mt-2">
+            Nightly, weekly, and extended stays on 13 wooded sites with water, electric,
+            and sewer hook-ups and 30 &amp; 50 amp service. Bring the dog — we're pet friendly.
+          </p>
+          <a href="/services" class="mt-4 inline-block font-semibold text-river-700 underline">Services &amp; amenities</a>
+        </div>
+      </article>
+      <article class="overflow-hidden rounded-xl bg-white shadow">
+        <img src={images.aerials[2]} alt="Aerial view of the campground and storage area" class="h-56 w-full object-cover" loading="lazy" />
+        <div class="p-6">
+          <h2 class="text-2xl font-bold text-river-800">Boat &amp; RV Storage</h2>
+          <p class="mt-2">
+            Keep your boat or RV close to the water between trips. Storage is on the same
+            property as the campground, minutes from the river ramp.
+          </p>
+          <a href="/storage" class="mt-4 inline-block font-semibold text-river-700 underline">Storage details</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bg-white py-14">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="text-3xl font-bold text-river-800">Amenities</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {amenities.map((a) => (
+          <li class="rounded-lg bg-river-50 px-4 py-3 font-medium">{a}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <h2 class="text-3xl font-bold text-river-800">Close to town, far from noise</h2>
+    <p class="mt-3 max-w-3xl">
+      We're on State Hwy 58 in Georgetown, an easy drive from {nearbyTowns.join(', ')}.
+      Extended-stay guests working in the area get a quiet, shaded site with full hook-ups
+      instead of a parking-lot campground — and weekends on the river.
+    </p>
+    <a href="/location" class="mt-4 inline-block font-semibold text-river-700 underline">
+      Location &amp; directions
+    </a>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-3">
+      {images.gallery.slice(0, 3).map((src, i) => (
+        <img
+          src={src}
+          alt={`Hiwassee Campground photo ${i + 1}: shaded sites and riverfront`}
+          class="h-52 w-full rounded-xl object-cover"
+          loading="lazy"
+        />
+      ))}
+    </div>
+    <a href="/gallery" class="mt-4 inline-block font-semibold text-river-700 underline">View the gallery</a>
+  </section>
+
+  <section class="relative">
+    <img src={images.cta} alt="" class="h-64 w-full object-cover" loading="lazy" />
+    <div class="absolute inset-0 bg-river-900/60"></div>
+    <div class="absolute inset-0 flex items-center justify-center px-4 text-center text-white">
+      <div>
+        <h2 class="text-3xl font-bold">Ready to stay a while?</h2>
+        <p class="mt-2">Email us at {site.email} or send a message and we'll get back to you.</p>
+        <a href="/contact" class="mt-5 inline-block rounded bg-sand-500 px-5 py-2.5 font-semibold text-river-900 hover:bg-sand-100">
+          Contact us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
