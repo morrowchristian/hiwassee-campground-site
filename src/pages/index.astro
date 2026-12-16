@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, images, amenities, nearbyTowns } from '../data/site';
+import Amenities from '../components/Amenities.astro';
+import { site, images, nearbyTowns } from '../data/site';
 ---
 
 <BaseLayout
@@ -62,14 +63,10 @@ import { site, images, amenities, nearbyTowns } from '../data/site';
     </div>
   </section>
 
-  <section class="bg-white py-14">
+  <section class="bg-sand-100/60 py-14">
     <div class="mx-auto max-w-6xl px-4">
       <h2 class="text-3xl font-bold text-river-800">Amenities</h2>
-      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {amenities.map((a) => (
-          <li class="rounded-lg bg-river-50 px-4 py-3 font-medium"><span class="mr-2 text-river-600" aria-hidden="true">✓</span>{a}</li>
-        ))}
-      </ul>
+      <Amenities />
     </div>
   </section>
 

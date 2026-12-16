@@ -1,0 +1,198 @@
+---
+import { amenities } from '../data/site';
+
+// Camp-sign / national-park-patch badges. Icons line up with the order of
+// `amenities` in src/data/site.ts — keep the two lists in sync if the
+// amenity copy is reordered.
+const icons = [
+  // Pine tree — 13 wooded, shady sites
+  '<path d="M12 3l4.5 6h-2.6L18 15H6l4.1-6H7.5L12 3z"/><path d="M12 15v6"/><path d="M8.5 21h7"/>',
+  // Moon & star — nightly, weekly & extended stays
+  '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/><path d="M17.5 4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6L17.5 4z"/>',
+  // Droplet — water, electric & sewer hook-ups
+  '<path d="M12 3.5s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2 3"/>',
+  // Bolt — 30 & 50 amp service
+  '<path d="M13 2.5L5 13.5h5L9.5 21.5 19 10h-5.5L13 2.5z"/>',
+  // Paw — pet friendly
+  '<circle cx="7" cy="8" r="1.8"/><circle cx="12" cy="5.8" r="1.9"/><circle cx="17" cy="8" r="1.8"/><path d="M12 11c3 0 5.5 2.4 5.5 5 0 1.9-1.5 3-3.4 3-1.3 0-1.7-.4-2.1-.4s-.8.4-2.1.4c-1.9 0-3.4-1.1-3.4-3 0-2.6 2.5-5 5.5-5z"/>',
+  // Washing machine — coin laundry
+  '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M5 8h14"/><circle cx="12" cy="14" r="3.6"/><path d="M9.2 14c.9-1 1.8-1 2.8 0s1.9 1 2.8 0"/><circle cx="8" cy="5.8" r="0.4" fill="currentColor"/>',
+  // Fish — fishing on the Hiwassee River
+  '<path d="M6.5 12L3 7.5v9L6.5 12z"/><path d="M6.5 12c2.3-3 5-4.5 7.8-4.5 2.7 0 5 1.5 6.7 4.5-1.7 3-4 4.5-6.7 4.5-2.8 0-5.5-1.5-7.8-4.5z"/><circle cx="17" cy="10.8" r="0.5" fill="currentColor"/><path d="M12.5 8.2c1 1.2 1 6.4 0 7.6"/>',
+  // Anchor — boating ramp access
+  '<circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21"/><path d="M5 12H2.8a9.2 9.2 0 0 0 18.4 0H19"/><path d="M5 12L3.2 9.8M5 12l2.4-.6M19 12l1.8-2.2M19 12l-2.4-.6"/><path d="M8.5 10.5h7"/>',
+];
+---
+
+<ul class="amenity-badges">
+  {
+    amenities.map((amenity, i) => (
+      <li class="amenity-badge">
+        <span class="amenity-badge__icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            set:html={icons[i % icons.length]}
+          />
+        </span>
+        <span class="amenity-badge__label">{amenity}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .amenity-badges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.75rem 0 0;
+    padding: 0.25rem 0.1rem;
+    list-style: none;
+  }
+
+  @media (min-width: 1024px) {
+    .amenity-badges {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+  }
+
+  .amenity-badge {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1.9rem 0.9rem 1.35rem;
+    text-align: center;
+    color: #f7f1e3;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(247, 241, 227, 0.16), transparent 55%),
+      repeating-linear-gradient(
+        93deg,
+        rgba(255, 255, 255, 0.028) 0 2px,
+        transparent 2px 7px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.05) 0 1px,
+        transparent 1px 5px
+      ),
+      linear-gradient(165deg, #2f6b4f 0%, #1d4432 58%, #153325 100%);
+    border: 3px solid #c49a52;
+    border-radius: 999px 999px 20px 20px / 130px 130px 20px 20px;
+    box-shadow:
+      0 12px 22px rgba(21, 51, 37, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -14px 24px rgba(0, 0, 0, 0.22);
+    transform: rotate(-1deg);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .amenity-badge:nth-child(even) {
+    transform: rotate(1deg) translateY(5px);
+  }
+
+  /* Stitched-patch inner border */
+  .amenity-badge::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1.5px dashed rgba(247, 241, 227, 0.75);
+    border-radius: 999px 999px 14px 14px / 120px 120px 14px 14px;
+    pointer-events: none;
+  }
+
+  /* Brass nail at the top of the sign */
+  .amenity-badge::after {
+    content: '';
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f7f1e3, #c49a52 55%, #8a6a33);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    transform: translateX(-50%);
+  }
+
+  .amenity-badge:hover {
+    transform: rotate(0deg) translateY(-5px) scale(1.02);
+    box-shadow:
+      0 20px 32px rgba(21, 51, 37, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -14px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .amenity-badge__icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    color: #1d4432;
+    background: radial-gradient(circle at 38% 30%, #fffaf0, #f7f1e3 55%, #e7d9ba);
+    border: 2px dashed rgba(29, 68, 50, 0.55);
+    box-shadow:
+      inset 0 2px 5px rgba(138, 106, 51, 0.35),
+      0 3px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .amenity-badge__icon svg {
+    width: 31px;
+    height: 31px;
+  }
+
+  .amenity-badge__label {
+    max-width: 17ch;
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  @media (max-width: 480px) {
+    .amenity-badge {
+      padding: 1.7rem 0.65rem 1.15rem;
+    }
+
+    .amenity-badge__icon {
+      width: 50px;
+      height: 50px;
+    }
+
+    .amenity-badge__icon svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .amenity-badge__label {
+      font-size: 0.88rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .amenity-badge {
+      transition: none;
+    }
+
+    .amenity-badge:hover {
+      transform: rotate(-1deg);
+    }
+
+    .amenity-badge:nth-child(even):hover {
+      transform: rotate(1deg) translateY(5px);
+    }
+  }
+</style>
