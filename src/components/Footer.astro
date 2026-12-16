@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
       <address class="mt-3 text-sm not-italic">
         {site.address}<br />
         <a class="hover:underline" href={`mailto:${site.email}`}>{site.email}</a><br />
-        {site.phoneDisplay}
+        <a class="hover:underline" href={site.phoneHref}>{site.phoneDisplay}</a>
       </address>
       <a class="mt-3 inline-block text-sm underline" href={site.mapsUrl} target="_blank" rel="noopener">
         Get directions

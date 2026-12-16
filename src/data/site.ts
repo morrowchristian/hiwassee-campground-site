@@ -2,14 +2,17 @@
 export const site = {
   name: 'Hiwassee Campground RV Resort',
   storageName: 'Hiwassee Boat & RV Storage',
-  address: '3806 State Hwy 58 S, Georgetown, TN 37336',
+  // TODO: Confirm address and phone with the owner before publishing.
+  // Both come from public listings for "Hiwassee RV Campground" and are
+  // NOT confirmed with the owner. The number on the current WordPress
+  // site (+1 910-626-85255) is leftover template placeholder text.
+  address: '3806 TN-58, Georgetown, TN 37336',
   email: 'HiwasseeCampground@gmail.com',
-  // TODO: Confirm this number with the campground. As shown on the current
-  // site it has 11 digits after +1, which is one too many for a US number.
-  phoneDisplay: '+1 910-626-85255',
+  phoneDisplay: '(423) 650-0448',
+  phoneHref: 'tel:+14236500448',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent('Hiwassee Campground, 3806 State Hwy 58 S, Georgetown, TN 37336'),
+    encodeURIComponent('Hiwassee Campground, 3806 TN-58, Georgetown, TN 37336'),
 };
 
 // TODO: Replace hotlinked WordPress uploads with owned copies in /public
