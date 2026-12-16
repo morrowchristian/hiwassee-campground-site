@@ -48,6 +48,28 @@ npm run preview  # preview the production build
 Import the repo into Vercel (framework preset: Astro) — no environment variables needed.
 Point the domain at the deployment when the campground is ready to switch.
 
+## SEO
+
+- Titles, meta descriptions, canonical URLs, Open Graph + Twitter card tags
+  (with aerial `og:image`) on every page via `src/layouts/BaseLayout.astro`.
+- `Campground` structured data (JSON-LD) in the layout: name, address, phone,
+  email, amenities, and `sameAs` pointing at the Google Business Profile
+  (https://share.google/AIjxhGCLKnrt2T1qG). No geo, ratings, prices, or hours
+  are claimed — add them only once confirmed with the owner.
+- `public/sitemap.xml` (all 6 pages) referenced from `public/robots.txt`.
+- Footer and contact page link to the Google Business Profile.
+
+### Domain cutover TODO
+
+When hiwasseecampground.com points at this deployment:
+
+1. Change `site` in `astro.config.mjs` to `https://hiwasseecampground.com`.
+2. Replace the vercel.app host in `public/sitemap.xml` and `public/robots.txt`.
+3. Update the Google Business Profile website URL to the real domain and check
+   NAP consistency (name / address / phone identical on the profile, the site,
+   and other listings).
+4. Submit the sitemap in Google Search Console.
+
 ## TODO before launch
 
 - [ ] Confirm phone (423) 650-0448 and address 3806 TN-58 with the owner —
@@ -58,4 +80,4 @@ Point the domain at the deployment when the campground is ready to switch.
 - [ ] Activate the FormSubmit endpoint for the contact form (one-time email click),
       or swap in another form backend.
 - [ ] Confirm storage details: sizes, covered/uncovered, access hours.
-- [ ] Add favicon and Open Graph image.
+- [ ] Add favicon (Open Graph image is set).

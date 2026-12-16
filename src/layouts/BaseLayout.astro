@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { site, images } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -8,6 +9,40 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
+// TODO: Confirm phone/address with the owner before publishing — both come
+// from public listings for "Hiwassee RV Campground", not the owner.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Campground',
+  name: 'Hiwassee Campground RV Resort',
+  alternateName: 'Hiwassee RV Campground',
+  description:
+    '13 wooded, shady RV sites on the Hiwassee River in Georgetown, TN. Full hook-ups, 30 & 50 amp, pet friendly, fishing and boating ramp access. Nightly, weekly, and extended stays, plus boat & RV storage.',
+  url: Astro.site?.toString(),
+  telephone: '+1-423-650-0448',
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '3806 TN-58',
+    addressLocality: 'Georgetown',
+    addressRegion: 'TN',
+    postalCode: '37336',
+    addressCountry: 'US',
+  },
+  sameAs: [site.googleProfileUrl],
+  image: images.hero,
+  amenityFeature: [
+    'Full hook-ups (water, electric, sewer)',
+    '30 & 50 amp service',
+    'Pet friendly',
+    'Coin laundry',
+    'Fishing on the Hiwassee River',
+    'Boating ramp access',
+  ].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+};
 ---
 
 <!doctype html>
@@ -17,9 +52,17 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={images.hero} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={images.hero} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="flex min-h-screen flex-col">
     <Header />

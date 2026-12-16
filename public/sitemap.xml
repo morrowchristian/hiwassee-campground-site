@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: At domain cutover, replace the vercel.app host below with
+     https://hiwasseecampground.com (and astro.config.mjs `site`). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://hiwassee-campground-site.vercel.app/</loc></url>
+  <url><loc>https://hiwassee-campground-site.vercel.app/services/</loc></url>
+  <url><loc>https://hiwassee-campground-site.vercel.app/storage/</loc></url>
+  <url><loc>https://hiwassee-campground-site.vercel.app/location/</loc></url>
+  <url><loc>https://hiwassee-campground-site.vercel.app/gallery/</loc></url>
+  <url><loc>https://hiwassee-campground-site.vercel.app/contact/</loc></url>
+</urlset>

@@ -10,6 +10,7 @@ export const site = {
   email: 'HiwasseeCampground@gmail.com',
   phoneDisplay: '(423) 650-0448',
   phoneHref: 'tel:+14236500448',
+  googleProfileUrl: 'https://share.google/AIjxhGCLKnrt2T1qG',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=' +
     encodeURIComponent('Hiwassee Campground, 3806 TN-58, Georgetown, TN 37336'),

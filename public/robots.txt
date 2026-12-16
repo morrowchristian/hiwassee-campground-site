@@ -1,3 +1,6 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow:
+
+# TODO: At domain cutover, point this at https://hiwasseecampground.com/sitemap.xml
+Sitemap: https://hiwassee-campground-site.vercel.app/sitemap.xml
